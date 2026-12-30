@@ -17,7 +17,11 @@ jobs:
           channel: 'stable'
 
       - name: Ensure Android project files exist
-        run: flutter create --platforms=android --org com.example.waterlab .
+        run: run: |
+  mkdir -p /tmp/flutter_proj
+  flutter create --platforms=android --project-name water_lab --org com.example.waterlab /tmp/flutter_proj
+  cp -r /tmp/flutter_proj/android .
+
 
       - name: Install dependencies
         run: flutter pub get
