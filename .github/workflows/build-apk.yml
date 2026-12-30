@@ -3,7 +3,8 @@ name: Build Android APK
 on:
   workflow_dispatch:
   push:
-    branches: [ main ]
+    branches:
+      - main
 
 jobs:
   build:
@@ -13,15 +14,14 @@ jobs:
 
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.27.1'
-          channel: 'stable'
+          flutter-version: "3.27.1"
+          channel: "stable"
 
       - name: Ensure Android project files exist
-        run: run: |
-  mkdir -p /tmp/flutter_proj
-  flutter create --platforms=android --project-name water_lab --org com.example.waterlab /tmp/flutter_proj
-  cp -r /tmp/flutter_proj/android .
-
+        run: |
+          mkdir -p /tmp/flutter_proj
+          flutter create --platforms=android --project-name water_lab --org com.example.waterlab /tmp/flutter_proj
+          cp -r /tmp/flutter_proj/android .
 
       - name: Install dependencies
         run: flutter pub get
